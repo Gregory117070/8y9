@@ -1,0 +1,1324 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salud & Seguridad Laboral | Temas 8–9 | Joe 🦷</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --surface: #0d1117;
+    --card: #111827;
+    --border: rgba(255,255,255,0.07);
+    --t8: #e879f9;   /* fuchsia - Tema 8 */
+    --t9: #38bdf8;   /* sky - Tema 9 */
+    --gold: #fbbf24;
+    --green: #34d399;
+    --red: #f87171;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --glow8: rgba(232,121,249,0.3);
+    --glow9: rgba(56,189,248,0.3);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  /* ── CANVAS BG ── */
+  #bgCanvas{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    z-index:0;pointer-events:none;
+  }
+
+  /* ── WRAPPER ── */
+  .wrapper{position:relative;z-index:1;}
+
+  /* ── HERO ── */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    text-align:center;padding:2rem;
+    position:relative;
+  }
+  .hero-badge{
+    font-family:'Orbitron',sans-serif;font-size:.75rem;letter-spacing:.15em;
+    color:var(--t8);border:1px solid var(--t8);
+    padding:.35rem 1rem;border-radius:999px;margin-bottom:1.5rem;
+    text-transform:uppercase;
+    animation:pulse-border 2s ease-in-out infinite;
+  }
+  @keyframes pulse-border{
+    0%,100%{box-shadow:0 0 0 0 var(--glow8);}
+    50%{box-shadow:0 0 20px 6px var(--glow8);}
+  }
+  .hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.5rem,7vw,5.5rem);
+    line-height:1.1;
+    background:linear-gradient(135deg,var(--t8) 0%,#fff 50%,var(--t9) 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+    margin-bottom:.75rem;
+  }
+  .hero-sub{
+    font-size:1.1rem;color:var(--muted);max-width:540px;
+    margin:0 auto 2.5rem;line-height:1.7;
+  }
+  .hero-tags{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem;}
+  .hero-tag{
+    padding:.4rem 1rem;border-radius:999px;font-size:.8rem;font-weight:500;
+    border:1px solid;
+  }
+  .hero-tag.t8{color:var(--t8);border-color:var(--t8);background:rgba(232,121,249,.07);}
+  .hero-tag.t9{color:var(--t9);border-color:var(--t9);background:rgba(56,189,248,.07);}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+  .btn{
+    padding:.75rem 2rem;border-radius:12px;font-weight:600;
+    cursor:pointer;border:none;font-size:.95rem;
+    transition:all .2s;font-family:'DM Sans',sans-serif;
+    text-decoration:none;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--t8),#c026d3);
+    color:#fff;box-shadow:0 0 24px var(--glow8);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 36px var(--glow8);}
+  .btn-secondary{
+    background:transparent;color:var(--t9);
+    border:1px solid var(--t9);
+  }
+  .btn-secondary:hover{background:rgba(56,189,248,.1);transform:translateY(-2px);}
+
+  /* ── NAV ── */
+  .nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(5,8,16,.85);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+    padding:.75rem 1.5rem;
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:.5rem;
+  }
+  .nav-logo{
+    font-family:'Orbitron',sans-serif;font-size:.8rem;
+    color:var(--t8);letter-spacing:.1em;
+  }
+  .nav-links{display:flex;gap:.25rem;flex-wrap:wrap;}
+  .nav-link{
+    padding:.4rem .75rem;border-radius:8px;font-size:.8rem;
+    cursor:pointer;transition:all .15s;background:transparent;border:none;
+    color:var(--muted);font-family:'DM Sans',sans-serif;
+  }
+  .nav-link:hover,.nav-link.active{color:var(--text);background:rgba(255,255,255,.06);}
+  .nav-link.t8{color:var(--t8);}
+  .nav-link.t9{color:var(--t9);}
+
+  /* ── SECTIONS ── */
+  .section{padding:5rem 1.5rem;max-width:1100px;margin:0 auto;}
+  .section-header{text-align:center;margin-bottom:3.5rem;}
+  .section-label{
+    font-family:'Orbitron',sans-serif;font-size:.7rem;
+    letter-spacing:.2em;text-transform:uppercase;
+    margin-bottom:.75rem;
+  }
+  .section-label.t8{color:var(--t8);}
+  .section-label.t9{color:var(--t9);}
+  .section-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.8rem,4vw,2.8rem);
+    margin-bottom:.75rem;
+  }
+  .section-desc{color:var(--muted);max-width:600px;margin:0 auto;line-height:1.7;}
+
+  /* ── CARDS GRID ── */
+  .cards-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    gap:1.5rem;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:20px;padding:1.75rem;
+    transition:all .3s;
+    position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:'';position:absolute;inset:0;
+    border-radius:20px;opacity:0;transition:opacity .3s;
+    pointer-events:none;
+  }
+  .card.t8::before{background:radial-gradient(circle at 50% 0%,rgba(232,121,249,.12),transparent 70%);}
+  .card.t9::before{background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.12),transparent 70%);}
+  .card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.15);}
+  .card:hover::before{opacity:1;}
+  .card-icon{
+    width:48px;height:48px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.4rem;margin-bottom:1rem;
+  }
+  .card-icon.t8{background:rgba(232,121,249,.15);}
+  .card-icon.t9{background:rgba(56,189,248,.15);}
+  .card h3{font-size:1.05rem;font-weight:600;margin-bottom:.6rem;line-height:1.4;}
+  .card p{font-size:.88rem;color:var(--muted);line-height:1.6;}
+  .card .tag-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.9rem;}
+  .tag{
+    font-size:.7rem;padding:.2rem .55rem;border-radius:6px;
+    font-weight:500;
+  }
+  .tag.t8{background:rgba(232,121,249,.15);color:var(--t8);}
+  .tag.t9{background:rgba(56,189,248,.15);color:var(--t9);}
+  .tag.gold{background:rgba(251,191,36,.15);color:var(--gold);}
+
+  /* ── ACCORDION ── */
+  .accordion{display:flex;flex-direction:column;gap:.75rem;}
+  .acc-item{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;overflow:hidden;transition:border-color .2s;
+  }
+  .acc-item:hover{border-color:rgba(255,255,255,.12);}
+  .acc-header{
+    padding:1.25rem 1.5rem;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;
+    user-select:none;
+  }
+  .acc-title{
+    font-weight:600;font-size:.95rem;
+    display:flex;align-items:center;gap:.75rem;
+  }
+  .acc-dot{
+    width:8px;height:8px;border-radius:50%;flex-shrink:0;
+  }
+  .acc-dot.t8{background:var(--t8);}
+  .acc-dot.t9{background:var(--t9);}
+  .acc-arrow{
+    font-size:.8rem;color:var(--muted);transition:transform .3s;
+  }
+  .acc-item.open .acc-arrow{transform:rotate(180deg);}
+  .acc-body{
+    max-height:0;overflow:hidden;
+    transition:max-height .4s cubic-bezier(.4,0,.2,1);
+  }
+  .acc-item.open .acc-body{max-height:1200px;}
+  .acc-content{padding:0 1.5rem 1.5rem;}
+  .acc-content p,.acc-content li{
+    font-size:.88rem;color:var(--muted);line-height:1.7;
+    margin-bottom:.4rem;
+  }
+  .acc-content ul{padding-left:1.2rem;}
+  .acc-content .highlight{
+    background:rgba(255,255,255,.05);border-radius:10px;
+    padding:.75rem 1rem;margin:.75rem 0;
+    border-left:3px solid var(--t8);font-size:.85rem;
+    color:var(--text);
+  }
+  .acc-content .highlight.t9{border-left-color:var(--t9);}
+  .acc-content .law-box{
+    background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.15);
+    border-radius:10px;padding:.75rem 1rem;margin:.5rem 0;
+    font-size:.83rem;color:var(--text);
+  }
+  .acc-content .law-art{
+    font-family:'Orbitron',sans-serif;font-size:.65rem;
+    color:var(--t9);letter-spacing:.1em;margin-bottom:.25rem;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;}
+  th{
+    background:rgba(255,255,255,.04);padding:.85rem 1rem;
+    font-size:.8rem;font-weight:600;text-align:left;
+    color:var(--text);border-bottom:1px solid var(--border);
+  }
+  td{
+    padding:.75rem 1rem;font-size:.83rem;color:var(--muted);
+    border-bottom:1px solid var(--border);
+  }
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:rgba(255,255,255,.02);}
+
+  /* ── PYRAMID ── */
+  .pyramid-wrap{
+    display:flex;flex-direction:column;align-items:center;
+    gap:.3rem;margin:2rem auto;max-width:420px;
+  }
+  .pyr-row{
+    height:44px;display:flex;align-items:center;
+    justify-content:center;border-radius:8px;
+    font-size:.8rem;font-weight:600;color:#fff;
+    text-shadow:0 1px 2px rgba(0,0,0,.5);
+    transition:transform .2s;cursor:default;
+  }
+  .pyr-row:hover{transform:scale(1.03);}
+
+  /* ── QUIZ ── */
+  #quiz-section{padding:5rem 1.5rem;}
+  .quiz-wrap{max-width:780px;margin:0 auto;}
+  .quiz-header{text-align:center;margin-bottom:2.5rem;}
+  .quiz-progress{
+    height:4px;background:var(--border);border-radius:2px;
+    margin-bottom:2.5rem;overflow:hidden;
+  }
+  .quiz-bar{
+    height:100%;border-radius:2px;
+    background:linear-gradient(90deg,var(--t8),var(--t9));
+    transition:width .4s ease;
+  }
+  .quiz-q{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:20px;padding:2rem;margin-bottom:1rem;
+    animation:fadeSlide .35s ease;
+  }
+  @keyframes fadeSlide{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+  .quiz-num{
+    font-family:'Orbitron',sans-serif;font-size:.65rem;
+    letter-spacing:.15em;color:var(--t8);margin-bottom:.75rem;
+  }
+  .quiz-text{font-size:1rem;font-weight:600;line-height:1.6;margin-bottom:1.5rem;}
+  .quiz-options{display:flex;flex-direction:column;gap:.6rem;}
+  .quiz-opt{
+    background:rgba(255,255,255,.04);border:1px solid var(--border);
+    border-radius:12px;padding:.9rem 1.2rem;
+    cursor:pointer;font-size:.88rem;line-height:1.5;
+    transition:all .2s;text-align:left;color:var(--text);
+    font-family:'DM Sans',sans-serif;
+  }
+  .quiz-opt:hover:not(:disabled){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);}
+  .quiz-opt.correct{background:rgba(52,211,153,.12);border-color:var(--green);color:var(--green);}
+  .quiz-opt.wrong{background:rgba(248,113,113,.12);border-color:var(--red);color:var(--red);}
+  .quiz-opt:disabled{cursor:default;}
+  .quiz-feedback{
+    display:none;padding:1rem 1.25rem;border-radius:12px;
+    font-size:.88rem;line-height:1.6;margin-top:.75rem;
+  }
+  .quiz-feedback.show{display:block;}
+  .quiz-feedback.ok{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);color:#6ee7b7;}
+  .quiz-feedback.nope{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.2);color:#fca5a5;}
+  .quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;}
+  .quiz-score{
+    text-align:center;padding:3rem 2rem;
+    background:var(--card);border-radius:20px;
+    border:1px solid var(--border);
+  }
+  .score-num{
+    font-family:'Orbitron',sans-serif;
+    font-size:4rem;font-weight:900;
+    background:linear-gradient(135deg,var(--t8),var(--t9));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+    margin-bottom:.5rem;
+  }
+  .score-label{color:var(--muted);margin-bottom:2rem;}
+
+  /* ── TUTOR (JORGE ÑAÑEZ) ── */
+  #tutor-btn{
+    position:fixed;bottom:1.75rem;right:1.75rem;z-index:200;
+    width:64px;height:64px;border-radius:50%;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--t8),#7c3aed);
+    box-shadow:0 0 32px var(--glow8);
+    font-size:1.6rem;transition:transform .2s;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #tutor-btn:hover{transform:scale(1.1);}
+  #tutor-panel{
+    position:fixed;bottom:6rem;right:1.75rem;z-index:199;
+    width:min(380px,calc(100vw - 2rem));
+    background:rgba(13,17,23,.95);backdrop-filter:blur(20px);
+    border:1px solid rgba(232,121,249,.3);
+    border-radius:20px;overflow:hidden;
+    display:none;
+    flex-direction:column;
+    box-shadow:0 0 48px rgba(232,121,249,.2);
+    max-height:70vh;
+  }
+  #tutor-panel.open{display:flex;}
+  .tutor-header{
+    padding:1rem 1.25rem;
+    background:linear-gradient(135deg,rgba(232,121,249,.15),rgba(124,58,237,.15));
+    border-bottom:1px solid rgba(232,121,249,.15);
+    display:flex;align-items:center;gap:.75rem;
+  }
+  .tutor-avatar{
+    width:40px;height:40px;border-radius:50%;
+    background:linear-gradient(135deg,var(--t8),#7c3aed);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;flex-shrink:0;
+    box-shadow:0 0 12px var(--glow8);
+  }
+  .tutor-name{font-weight:700;font-size:.9rem;}
+  .tutor-status{font-size:.72rem;color:var(--t8);}
+  .tutor-close{
+    margin-left:auto;background:none;border:none;
+    color:var(--muted);cursor:pointer;font-size:1.1rem;
+    padding:.25rem;
+  }
+  .tutor-msgs{
+    flex:1;overflow-y:auto;padding:1rem;
+    display:flex;flex-direction:column;gap:.75rem;
+  }
+  .msg{
+    max-width:88%;border-radius:14px;padding:.7rem 1rem;
+    font-size:.83rem;line-height:1.6;
+  }
+  .msg.bot{
+    background:rgba(255,255,255,.06);
+    border:1px solid var(--border);
+    align-self:flex-start;
+  }
+  .msg.user{
+    background:linear-gradient(135deg,rgba(232,121,249,.2),rgba(124,58,237,.2));
+    border:1px solid rgba(232,121,249,.25);
+    align-self:flex-end;
+  }
+  .msg.typing{color:var(--muted);font-style:italic;}
+  .tutor-input-row{
+    padding:.75rem;border-top:1px solid var(--border);
+    display:flex;gap:.5rem;
+  }
+  .tutor-input{
+    flex:1;background:rgba(255,255,255,.05);
+    border:1px solid var(--border);border-radius:10px;
+    padding:.6rem .9rem;color:var(--text);font-size:.83rem;
+    font-family:'DM Sans',sans-serif;outline:none;
+  }
+  .tutor-input:focus{border-color:rgba(232,121,249,.4);}
+  .tutor-send{
+    background:linear-gradient(135deg,var(--t8),#7c3aed);
+    border:none;border-radius:10px;
+    width:38px;height:38px;cursor:pointer;font-size:.9rem;
+    color:#fff;transition:opacity .15s;
+  }
+  .tutor-send:hover{opacity:.85;}
+
+  /* ── TIP BOXES ── */
+  .tip-box{
+    background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.2);
+    border-radius:14px;padding:1rem 1.25rem;margin:.75rem 0;
+    font-size:.85rem;color:#fde68a;display:flex;gap:.75rem;align-items:flex-start;
+  }
+  .tip-box .tip-icon{font-size:1.1rem;flex-shrink:0;margin-top:.05rem;}
+
+  /* ── TIMELINE ── */
+  .timeline{position:relative;padding-left:2rem;}
+  .timeline::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;
+    width:2px;background:linear-gradient(to bottom,var(--t8),var(--t9));
+    border-radius:1px;
+  }
+  .tl-item{position:relative;padding-bottom:1.5rem;padding-left:.75rem;}
+  .tl-dot{
+    position:absolute;left:-2.25rem;top:.25rem;
+    width:10px;height:10px;border-radius:50%;
+    background:var(--t8);box-shadow:0 0 8px var(--glow8);
+  }
+  .tl-year{
+    font-family:'Orbitron',sans-serif;font-size:.65rem;
+    color:var(--t8);letter-spacing:.1em;margin-bottom:.2rem;
+  }
+  .tl-text{font-size:.86rem;color:var(--muted);line-height:1.6;}
+
+  /* ── DIVIDER ── */
+  .divider{
+    height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);
+    margin:1rem 0;
+  }
+
+  /* ── TOPIC TABS ── */
+  .tab-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;}
+  .tab-btn{
+    padding:.5rem 1.1rem;border-radius:10px;font-size:.82rem;
+    font-weight:500;cursor:pointer;border:1px solid var(--border);
+    background:transparent;color:var(--muted);
+    font-family:'DM Sans',sans-serif;transition:all .15s;
+  }
+  .tab-btn.active.t8{background:rgba(232,121,249,.12);border-color:var(--t8);color:var(--t8);}
+  .tab-btn.active.t9{background:rgba(56,189,248,.12);border-color:var(--t9);color:var(--t9);}
+  .tab-btn:hover{color:var(--text);border-color:rgba(255,255,255,.12);}
+  .tab-content{display:none;}
+  .tab-content.active{display:block;}
+
+  /* ── FOOTER ── */
+  footer{
+    text-align:center;padding:3rem 1.5rem;
+    color:var(--muted);font-size:.8rem;border-top:1px solid var(--border);
+  }
+  footer span{color:var(--t8);}
+
+  /* ── SCROLL REVEAL ── */
+  .reveal{opacity:0;transform:translateY(24px);transition:all .6s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:640px){
+    .cards-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:2.2rem;}
+    #tutor-panel{right:.75rem;bottom:5.5rem;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<div class="wrapper">
+
+<!-- ────────────── HERO ────────────── -->
+<section class="hero" id="top">
+  <div class="hero-badge">🦷 Odontología · Primer Año · Joe</div>
+  <h1>Salud & Seguridad<br>en el Trabajo</h1>
+  <p class="hero-sub">Tu guía completa e interactiva para dominar los Temas 8 y 9. Con el Prof. Jorge Ñañez siempre contigo.</p>
+  <div class="hero-tags">
+    <span class="hero-tag t8">🔬 Tema 8 – S&S Laboral</span>
+    <span class="hero-tag t9">⚖️ Tema 9 – Marco Jurídico</span>
+    <span class="hero-tag t8">🧠 Quiz Interactivo</span>
+    <span class="hero-tag t9">🤖 Tutor IA</span>
+  </div>
+  <div class="hero-btns">
+    <a class="btn btn-primary" href="#tema8">Comenzar Tema 8</a>
+    <a class="btn btn-secondary" href="#quiz-section">Ir al Quiz</a>
+  </div>
+</section>
+
+<!-- ────────────── NAV ────────────── -->
+<nav class="nav">
+  <div class="nav-logo">T8 + T9 · Joe 🦷</div>
+  <div class="nav-links">
+    <button class="nav-link t8" onclick="scrollTo('#tema8')">Tema 8</button>
+    <button class="nav-link t9" onclick="scrollTo('#tema9')">Tema 9</button>
+    <button class="nav-link" onclick="scrollTo('#quiz-section')">Quiz</button>
+    <button class="nav-link" onclick="scrollTo('#normas')">Normas</button>
+  </div>
+</nav>
+
+<!-- ────────────── TEMA 8 ────────────── -->
+<section class="section reveal" id="tema8">
+  <div class="section-header">
+    <div class="section-label t8">TEMA 8</div>
+    <h2 class="section-title">Salud y Seguridad en el Trabajo</h2>
+    <p class="section-desc">Fundamentos, historia, diseño del consultorio y técnicas de prevención.</p>
+  </div>
+
+  <div class="tab-row">
+    <button class="tab-btn active t8" onclick="setTab('t8','conceptos',this)">Conceptos Clave</button>
+    <button class="tab-btn" onclick="setTab('t8','historia',this)">Historia</button>
+    <button class="tab-btn" onclick="setTab('t8','consultorio',this)">Consultorio</button>
+    <button class="tab-btn" onclick="setTab('t8','tecnicas',this)">Técnicas</button>
+  </div>
+
+  <!-- TAB: CONCEPTOS -->
+  <div class="tab-content active" id="t8-conceptos">
+    <div class="cards-grid">
+      <div class="card t8">
+        <div class="card-icon t8">🌍</div>
+        <h3>Concepto de Salud – OMS</h3>
+        <p>Estado de <strong>completo bienestar físico, mental y social</strong>. No es solo la ausencia de enfermedad o dolencia.</p>
+        <div class="tag-row"><span class="tag t8">OMS</span><span class="tag gold">Fundamental</span></div>
+      </div>
+      <div class="card t8">
+        <div class="card-icon t8">🏭</div>
+        <h3>Seguridad y Salud – OIT</h3>
+        <p>Sostenida por las <strong>condiciones y medio ambiente de trabajo</strong>. Los cambios en el entorno repercuten directamente en el trabajador.</p>
+        <div class="tag-row"><span class="tag t8">OIT</span><span class="tag t8">Eje central</span></div>
+      </div>
+      <div class="card t8">
+        <div class="card-icon t8">⏱️</div>
+        <h3>Dos Momentos del Trabajador</h3>
+        <p><strong>Productivo:</strong> condiciones de trabajo.<br><strong>Reproductivo:</strong> condiciones de vida. Ambos determinan la salud.</p>
+        <div class="tag-row"><span class="tag t8">Momentos</span></div>
+      </div>
+      <div class="card t8">
+        <div class="card-icon t8">🔬</div>
+        <h3>Medicina del Trabajo</h3>
+        <p>Estudia las <strong>enfermedades profesionales</strong>, los accidentes, sus efectos y consecuencias.</p>
+        <div class="tag-row"><span class="tag t8">Disciplina</span></div>
+      </div>
+      <div class="card t8">
+        <div class="card-icon t8">🛡️</div>
+        <h3>Higiene y Seguridad</h3>
+        <p>Conocimiento e intervención para <strong>evaluar, detectar y corregir</strong> riesgos. Su fundamento: previsión y protección en el centro laboral.</p>
+        <div class="tag-row"><span class="tag t8">Prevención</span></div>
+      </div>
+      <div class="card t8">
+        <div class="card-icon t8">💡</div>
+        <h3>Promoción de la Salud Laboral</h3>
+        <p><strong>Prevención:</strong> medidas antes del daño.<br><strong>Protección:</strong> va directo al individuo para disminuir daños.</p>
+        <div class="tag-row"><span class="tag t8">Acción</span><span class="tag gold">Clave</span></div>
+      </div>
+    </div>
+
+    <div class="tip-box" style="margin-top:2rem;">
+      <span class="tip-icon">💡</span>
+      <span><strong>Regla de oro:</strong> A mejores condiciones de trabajo → mejor salud. Las tres acciones clave son: <em>Identificar → Valorar → Adoptar medidas</em>.</span>
+    </div>
+
+    <div style="margin-top:2rem;">
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:1rem;font-size:1.3rem;">Garantía de Salud: Proceso completo</h3>
+      <div class="cards-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));">
+        <div class="card t8" style="text-align:center;">
+          <div style="font-size:2rem;margin-bottom:.5rem;">🔍</div>
+          <h3>1. Identificar</h3>
+          <p>Detectar los riesgos existentes en el puesto de trabajo.</p>
+        </div>
+        <div class="card t8" style="text-align:center;">
+          <div style="font-size:2rem;margin-bottom:.5rem;">📊</div>
+          <h3>2. Valorar</h3>
+          <p>Evaluar la magnitud y el impacto de cada riesgo identificado.</p>
+        </div>
+        <div class="card t8" style="text-align:center;">
+          <div style="font-size:2rem;margin-bottom:.5rem;">✅</div>
+          <h3>3. Corregir</h3>
+          <p>Adoptar las medidas necesarias para eliminar o controlar el riesgo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: HISTORIA -->
+  <div class="tab-content" id="t8-historia">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1ª GUERRA MUNDIAL</div>
+        <div class="tl-text">Surge el término <strong>higiene</strong>. Se suman condiciones de trabajo y medidas de protección al vocabulario profesional.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1950</div>
+        <div class="tl-text">La OIT cambia el nombre a <strong>Medicina del Trabajo</strong>. Se enlaza seguridad ocupacional con <strong>ergonomía</strong> para adaptar el trabajo al hombre.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">EVOLUCIÓN – PARMIGIANI (OIT)</div>
+        <div class="tl-text">Propone 4 orientaciones:<br>
+        🔹 Clínico-médico-legal<br>
+        🔹 Higiene industrial<br>
+        🔹 Salud pública<br>
+        🔹 Psicosocial</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">SEGURIDAD SOCIAL</div>
+        <div class="tl-text">Agrega el <strong>ámbito legal</strong> mediante legislación de riesgos de trabajo. Define obligaciones y derechos del trabajador, patrono e institución.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">ACTUALIDAD</div>
+        <div class="tl-text">La OPS y OMS adoptan el término <strong>"Salud y Seguridad Laboral"</strong>, dejando a un lado "salud ocupacional". Se integran ambiente de trabajo y condiciones de vida.</div>
+      </div>
+    </div>
+
+    <div class="tip-box" style="margin-top:2rem;">
+      <span class="tip-icon">🎯</span>
+      <span>El fin de la evolución: contemplar tanto las <strong>condiciones del ambiente de trabajo</strong> como las <strong>condiciones de vida</strong> del trabajador.</span>
+    </div>
+  </div>
+
+  <!-- TAB: CONSULTORIO -->
+  <div class="tab-content" id="t8-consultorio">
+    <div class="accordion">
+
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t8"></div>Medidas Mínimas – Normativa ANVIS (Brasil)</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="highlight">Venezuela usa ANVIS (Brasil) y la asociación de cirujanos de Costa Rica por falta de normativa propia extensa.</div>
+          <ul>
+            <li><strong>Consultorio individual:</strong> mínimo <strong>9 m²</strong></li>
+            <li><strong>Consultorios múltiples:</strong> 80 cm en cabecera, 1 m laterales, 2 m entre equipos</li>
+            <li><strong>Clínica operativa:</strong> 2.4 m alto, 2 m ancho, 4 m largo. 15% libre del espacio total por unidad</li>
+            <li><strong>Esterilización:</strong> 2 ambientes contiguos (lavado/desinfección + esterilización/almacenado)</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t8"></div>Paredes, Pisos y Techos</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <ul>
+            <li>Paredes <strong>lisas y resistentes</strong> al lavado y desinfectante (pintura epóxica o poliuretano)</li>
+            <li>Uniones suelo-pared (<strong>rodapié</strong>) <strong>redondeadas</strong> para evitar acumulación de suciedad</li>
+            <li>Techos <strong>continuos</strong> — no falsos techos ni removibles (evitan polvo)</li>
+            <li>Protección solar: <strong>películas protectoras</strong>; NO se recomiendan persianas ni cortinas</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t8"></div>Iluminación – Parámetros COVENIN 2249-93</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="highlight">La iluminación depende de 3 índices: Nivel medio · Índice unificado de alumbramiento · Índice de reproducción cromática</div>
+          <p><strong>Intensidades requeridas:</strong></p>
+          <ul>
+            <li>Consultorio general: <strong>300–500 lux</strong> (luminancia general)</li>
+            <li>Cavidad oral: <strong>5,000–10,000 lux</strong> (luminancia general + localizada)</li>
+          </ul>
+          <p style="margin-top:.75rem;"><strong>Tonos por zona:</strong></p>
+          <ul>
+            <li>🟠 <strong>Cálidos</strong> → zonas de acceso y salas de espera</li>
+            <li>🔵 <strong>Fríos</strong> → áreas técnicas</li>
+            <li>⚪ <strong>Neutros</strong> → cualquier otro sitio</li>
+          </ul>
+          <p style="margin-top:.75rem;"><strong>Factores para elegir lámpara:</strong> eficacia, cualidades cromáticas, flujo luminoso, vida media, aspectos medioambientales.</p>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t8"></div>Climatización y Agua</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <ul>
+            <li><strong>Confort térmico:</strong> sin frío, calor, humedad ni deshidratación</li>
+            <li>Sistema: <strong>aire acondicionado no recirculante</strong> + ventilación complementaria</li>
+            <li>Equipos con filtros y mantenimiento por personal especializado</li>
+            <li>Compresor: <strong>fuera del consultorio</strong> con protección acústica y toma de aire exterior</li>
+            <li>Instalaciones eléctricas según normativa <strong>COVENIN 200-2000</strong></li>
+            <li>Agua: mínimo promedio de <strong>1,000 L</strong>; tanques para 2+ días; potabilidad vigente</li>
+            <li>Análisis de agua <strong>1–2 veces/año</strong></li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t8"></div>Área Radiológica</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <ul>
+            <li>Señalización obligatoria</li>
+            <li>Barreras físicas con <strong>blindaje suficiente</strong></li>
+            <li>Uso de <strong>delantal de plomo</strong></li>
+            <li>Personal a <strong>2 m de distancia</strong> mínima</li>
+            <li>Instalaciones para revelado según carga de trabajo</li>
+            <li>Blindaje estructural + uso de <strong>colimadores cilíndricos</strong></li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t8"></div>Medios de Escape y Emergencias</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <p><strong>Salida de emergencia:</strong> puertas abren en el mismo sentido; ancho máx. 0.90 m, alto mínimo 1.90 m.</p>
+          <p><strong>Puerta de escape:</strong> resiste fuego, no permite llamas/humo, cerraduras <strong>antipánico</strong>, apertura hacia el exterior.</p>
+          <p><strong>Escaleras:</strong> con pasamanos y pisos antideslizantes.</p>
+          <p><strong>Pasillos:</strong> iluminados, luces de emergencia; tiempo mínimo <strong>90 minutos</strong>, no menor de <strong>10 lux</strong>.</p>
+          <div class="tip-box" style="margin-top:.75rem;">
+            <span class="tip-icon">⚠️</span>
+            <span>Los extintores deben instalarse según el tipo de ocupación y la naturaleza del riesgo. ¡Conoce la normativa!</span>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t8"></div>Criterios de Diseño del Consultorio</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="cards-grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.75rem;">
+            <div style="background:rgba(232,121,249,.07);border:1px solid rgba(232,121,249,.15);border-radius:10px;padding:.75rem;text-align:center;font-size:.82rem;"><strong>🔄</strong><br>Flexibilidad</div>
+            <div style="background:rgba(232,121,249,.07);border:1px solid rgba(232,121,249,.15);border-radius:10px;padding:.75rem;text-align:center;font-size:.82rem;"><strong>⚙️</strong><br>Funcionalidad</div>
+            <div style="background:rgba(232,121,249,.07);border:1px solid rgba(232,121,249,.15);border-radius:10px;padding:.75rem;text-align:center;font-size:.82rem;"><strong>🔒</strong><br>Privacidad</div>
+            <div style="background:rgba(232,121,249,.07);border:1px solid rgba(232,121,249,.15);border-radius:10px;padding:.75rem;text-align:center;font-size:.82rem;"><strong>♿</strong><br>Accesibilidad</div>
+            <div style="background:rgba(232,121,249,.07);border:1px solid rgba(232,121,249,.15);border-radius:10px;padding:.75rem;text-align:center;font-size:.82rem;"><strong>😌</strong><br>Confort</div>
+            <div style="background:rgba(232,121,249,.07);border:1px solid rgba(232,121,249,.15);border-radius:10px;padding:.75rem;text-align:center;font-size:.82rem;"><strong>🛡️</strong><br>Seguridad</div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB: TÉCNICAS -->
+  <div class="tab-content" id="t8-tecnicas">
+    <div class="cards-grid">
+      <div class="card t8">
+        <div class="card-icon t8">💊</div>
+        <h3>Técnicas Médicas (Prevención)</h3>
+        <p>Aplicadas al <strong>trabajador directamente</strong>: exámenes pre-empleo, vacunas, educación sanitaria.</p>
+        <div class="tag-row"><span class="tag t8">Al individuo</span></div>
+      </div>
+      <div class="card t8">
+        <div class="card-icon t8">🏗️</div>
+        <h3>Técnicas No Médicas</h3>
+        <p>Aplicadas al <strong>centro de trabajo</strong>: detección de riesgos, ergonomía, diseño del espacio.</p>
+        <div class="tag-row"><span class="tag t8">Al ambiente</span></div>
+      </div>
+      <div class="card t8">
+        <div class="card-icon t8">📡</div>
+        <h3>Técnicas Analíticas (Seguridad)</h3>
+        <p>Estudio, <strong>muestreo del ambiente</strong> y medición en el individuo. Ej: medición de mercurio en el aire.</p>
+        <div class="tag-row"><span class="tag t8">Diagnóstico</span></div>
+      </div>
+      <div class="card t8">
+        <div class="card-icon t8">🔧</div>
+        <h3>Técnicas Operativas</h3>
+        <p>Combaten y corrigen causas: diseño ergonómico, control del tiempo de exposición, iluminación, ventilación, señalización.</p>
+        <div class="tag-row"><span class="tag t8">Corrección</span></div>
+      </div>
+      <div class="card t8">
+        <div class="card-icon t8">🏛️</div>
+        <h3>Técnicas Organizativas</h3>
+        <p>Crean la estructura para que funcionen las demás técnicas. El <strong>Centro de Bioseguridad de Odontología UCV</strong> aplica este tipo.</p>
+        <div class="tag-row"><span class="tag t8">Estructura</span></div>
+      </div>
+      <div class="card t8">
+        <div class="card-icon t8">📋</div>
+        <h3>Organización y División</h3>
+        <p>Control de procesos perjudiciales + creación de la estructura necesaria para aplicar otras técnicas de prevención.</p>
+        <div class="tag-row"><span class="tag t8">Gestión</span></div>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:2rem;">
+      <span class="tip-icon">🧠</span>
+      <span><strong>Recuerda:</strong> Las técnicas de prevención <em>actúan ANTES de que los riesgos se materialicen</em>. Planificación → Información → Formación → Normativa clara.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────── TEMA 9 ────────────── -->
+<section class="section reveal" id="tema9">
+  <div class="section-header">
+    <div class="section-label t9">TEMA 9</div>
+    <h2 class="section-title">Marco Jurídico de la Salud</h2>
+    <p class="section-desc">El conjunto de leyes, reglamentos y normas que protegen al trabajador venezolano.</p>
+  </div>
+
+  <!-- Pirámide de Kelsen -->
+  <div style="margin-bottom:3rem;">
+    <h3 style="font-family:'Playfair Display',serif;text-align:center;margin-bottom:1.5rem;font-size:1.4rem;">🏛️ Pirámide de Kelsen</h3>
+    <div class="pyramid-wrap">
+      <div class="pyr-row" style="width:120px;background:linear-gradient(135deg,#fbbf24,#f59e0b);">Constitución</div>
+      <div class="pyr-row" style="width:190px;background:linear-gradient(135deg,#38bdf8,#0ea5e9);">Leyes Orgánicas</div>
+      <div class="pyr-row" style="width:260px;background:linear-gradient(135deg,#818cf8,#6366f1);">Leyes Ordinarias</div>
+      <div class="pyr-row" style="width:330px;background:linear-gradient(135deg,#34d399,#10b981);">Reglamentos</div>
+      <div class="pyr-row" style="width:400px;background:linear-gradient(135deg,#e879f9,#c026d3);">Convenios Internacionales</div>
+      <div class="pyr-row" style="width:470px;background:linear-gradient(135deg,#94a3b8,#64748b);">Normas</div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:.75rem;">Marco jurídico: conjunto de leyes y reglamentos que indican los límites y bases de actuación.</p>
+  </div>
+
+  <div class="tab-row">
+    <button class="tab-btn active t9" onclick="setTab('t9','constitucion',this)">Constitución</button>
+    <button class="tab-btn" onclick="setTab('t9','lot',this)">LOT 2012</button>
+    <button class="tab-btn" onclick="setTab('t9','lopcymat',this)">LOPCYMAT</button>
+    <button class="tab-btn" onclick="setTab('t9','delegados',this)">Delegados & Comité</button>
+    <button class="tab-btn" onclick="setTab('t9','infracciones',this)">Infracciones</button>
+  </div>
+
+  <!-- TAB: CONSTITUCIÓN -->
+  <div class="tab-content active" id="t9-constitucion">
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t9"></div>Constitución Nacional – Artículos Clave</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="law-box"><div class="law-art">ART. 83</div>La salud es un <strong>derecho fundamental</strong> y obligación del Estado.</div>
+          <div class="law-box"><div class="law-art">ART. 86</div>Toda persona tiene derecho a la <strong>seguridad social</strong>.</div>
+          <div class="law-box"><div class="law-art">ART. 87</div>Derecho al trabajo. Todo patrón garantiza <strong>condiciones de seguridad, higiene y ambientes adecuados</strong> de trabajo.</div>
+          <div class="law-box"><div class="law-art">ART. 23</div>Tratados, pactos y convenios relativos a <strong>derechos humanos</strong> tienen jerarquía constitucional.</div>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t9"></div>Ley Orgánica de Salud 1998</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="law-box"><div class="law-art">ART. 2</div>La salud es el <strong>completo estado de bienestar físico, mental, social y ambiental</strong> — no solo ausencia de enfermedad.</div>
+          <div class="law-box"><div class="law-art">ART. 25</div>Para que un país evolucione, su gente debe estar sana. Para lograrlo se necesita educación y hábitos (<strong>cultura sanitaria</strong>).</div>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t9"></div>Ley Orgánica de Seguridad Social 2002</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="law-box"><div class="law-art">ART. 17</div>Garantiza el derecho a la salud y prestaciones por enfermedades o accidentes.</div>
+          <div class="law-box"><div class="law-art">ART. 18</div>Prestaciones: promoción de la salud, recreación, rehabilitación e <strong>indemnización</strong> por desempleo.</div>
+          <div class="law-box"><div class="law-art">ART. 94</div>Régimen prestacional de seguridad y salud. Las empresas deben <strong>evaluar riesgos</strong>; el Estado vigila que nadie pierda su salud por el trabajo.</div>
+          <div class="law-box"><div class="law-art">ART. 96</div>Ante accidente o enfermedad laboral: pensiones por discapacidad, viudedad, orfandad y gastos funerarios.</div>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t9"></div>Ley de Universidades 1970</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="law-box"><div class="law-art">ART. 122</div>Las universidades deben <strong>proteger a sus alumnos</strong> y procurarán por todos los medios su bienestar y mejoramiento.</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: LOT -->
+  <div class="tab-content" id="t9-lot">
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t9"></div>Ley Orgánica del Trabajo 2012 – Responsabilidad y Condiciones</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="law-box"><div class="law-art">ART. 43 – RESPONSABILIDAD</div>El patrono es responsable por las <strong>condiciones de seguridad y ambiente</strong>, accidentes laborales y enfermedades ocupacionales.</div>
+          <div class="law-box"><div class="law-art">ART. 44 – PARTICIPACIÓN</div>Los patronos garantizan a los delegados el cumplimiento de sus funciones. Los comités de seguridad contarán con participación de todos sus integrantes.</div>
+          <div class="law-box"><div class="law-art">ART. 156 – CONDICIONES</div>El trabajo en condiciones dignas y seguras que garanticen: desarrollo físico, intelectual y moral; descanso; ambiente saludable; protección a la vida.</div>
+          <div class="law-box"><div class="law-art">ART. 158</div>Los trabajadores <strong>no deben comer ni dormir en el puesto de trabajo</strong>, excepto por fuerza mayor.</div>
+          <div class="law-box"><div class="law-art">ART. 164–166</div>Protección ante <strong>acoso laboral y sexual</strong>. El empleador debe garantizar prevención, investigación, sanción y apoyo a las denuncias.</div>
+          <div class="law-box"><div class="law-art">ART. 334</div>La trabajadora embarazada debe ser <strong>trasladada de su lugar de trabajo</strong> si las condiciones pueden afectar el embarazo, sin rebajar salario.</div>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t9"></div>Reglamento Parcial LOT (Gaceta 38426)</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="law-box"><div class="law-art">ART. 4</div>No se puede obligar ni permitir que una persona <strong>trabaje más de su horario habitual</strong> si la tarea es peligrosa o perjudicial para su salud.</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: LOPCYMAT -->
+  <div class="tab-content" id="t9-lopcymat">
+    <div class="tip-box">
+      <span class="tip-icon">⚖️</span>
+      <span><strong>LOPCYMAT:</strong> Ley Orgánica de Prevención, Condiciones y Medio Ambiente de Trabajo. El marco legal más completo de S&S en Venezuela.</span>
+    </div>
+    <div class="accordion" style="margin-top:1.5rem;">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t9"></div>Artículos Fundamentales (1–15)</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="law-box"><div class="law-art">ART. 1</div>Garantiza el bienestar integral mediante la prevención de riesgos, reparación de daños y el derecho al descanso y recreación.</div>
+          <div class="law-box"><div class="law-art">ART. 4</div>Ampara a <strong>todos los trabajadores bajo dependencia</strong> (públicos, privados, domésticos, conserjería). Excepción: militares FAN.</div>
+          <div class="law-box"><div class="law-art">ART. 5</div>Empleadores y trabajadores tienen el <strong>derecho y obligación de participar activamente</strong> en el diseño, control y vigilancia de políticas de S&S.</div>
+          <div class="law-box"><div class="law-art">ART. 6</div>Todo empleador: registrarse en la Tesorería. Tiene <strong>3 días hábiles</strong> para inscribir, retirar o reportar cambios del trabajador.</div>
+          <div class="law-box"><div class="law-art">ART. 12</div>El Ministerio del Trabajo como rector. <strong>INPSASEL</strong> (seguridad laboral) + <strong>INCRET</strong> (recreación) ejecutan el sistema.</div>
+          <div class="law-box"><div class="law-art">ART. 15</div>INPSASEL e INCRET son instituciones autónomas con poder legal propio.</div>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t9"></div>Derechos del Trabajador (Art. 53, 59)</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="law-box"><div class="law-art">ART. 53</div>Derecho a entorno seguro: recibir información y formación sobre riesgos, participar en control ambiental, confidencialidad médica. Ante <strong>peligro inminente</strong>: puede interrumpir labores sin que se considere abandono.</div>
+          <div class="law-box"><div class="law-art">ART. 55</div>El empleador puede exigir cumplimiento de normas de seguridad, participar en el Comité y recibir capacitación oficial.</div>
+          <div class="law-box"><div class="law-art">ART. 59</div>Trabajo en ambiente saludable, ergonómico, libre de discriminación, con saneamiento básico y auxilio inmediato en emergencias.</div>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t9"></div>Accidente y Enfermedad Ocupacional (Art. 69–73)</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="law-box"><div class="law-art">ART. 69 – ACCIDENTE DE TRABAJO</div>Todo suceso durante la actividad laboral que cause <strong>lesión física o funcional</strong>, temporal, permanente, o muerte del trabajador.</div>
+          <div class="law-box"><div class="law-art">ART. 70 – ENFERMEDAD OCUPACIONAL</div>Estado patológico contraído o agravado por exposición a factores <strong>físicos, químicos, biológicos, ergonómicos o psicosociales</strong> en el trabajo.</div>
+          <div class="law-box"><div class="law-art">ART. 73 – NOTIFICACIÓN</div>El empleador notifica: <strong>60 min → INPSASEL</strong>; <strong>12 horas → Comité</strong>; declaración formal en <strong>24 horas</strong> al suceso o diagnóstico.</div>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t9"></div>Servicios de Salud en el Trabajo (Art. 39–40)</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="law-box"><div class="law-art">ART. 39</div>Toda entidad empleadora debe organizar un <strong>servicio de salud laboral preventivo y multidisciplinario</strong>. Su estructura depende del número de trabajadores y riesgos.</div>
+          <div class="law-box"><div class="law-art">ART. 40</div>Los servicios vigilan y protegen la salud física y mental del trabajador: corrección de riesgos ambientales, asesoría, exámenes médicos oportunos.</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: DELEGADOS -->
+  <div class="tab-content" id="t9-delegados">
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem;font-size:1.3rem;">Número de Delegados de Prevención</h3>
+    <div class="table-wrap" style="margin-bottom:2rem;">
+      <table>
+        <thead><tr>
+          <th>Nº de Trabajadores</th>
+          <th>Delegados de Prevención</th>
+          <th>Representantes del Patrono</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Hasta 10</td><td style="color:var(--t9);">1</td><td>1</td></tr>
+          <tr><td>11 – 50</td><td style="color:var(--t9);">2</td><td>2</td></tr>
+          <tr><td>51 – 250</td><td style="color:var(--t9);">3</td><td>3</td></tr>
+          <tr><td>251 – 500</td><td style="color:var(--t9);">4</td><td>4</td></tr>
+          <tr><td>501 en adelante</td><td style="color:var(--t9);">5</td><td>5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t9"></div>Derechos y Deberes del Delegado (Art. 41–44)</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="law-box"><div class="law-art">ART. 41</div>Los trabajadores <strong>eligen delegados</strong> para representarlos. El número aumenta según la cantidad de empleados.</div>
+          <div class="law-box"><div class="law-art">ART. 42</div>Deben conformar el Comité de Seguridad, recibir denuncias, fomentar cooperación y coordinar con sindicatos la vigilancia de condiciones laborales.</div>
+          <div class="law-box"><div class="law-art">ART. 43</div>Facultad para <strong>inspeccionar áreas de trabajo</strong>, acceder a informes de S&S y exigir mejoras inmediatas en medidas de prevención.</div>
+          <div class="law-box"><div class="law-art">ART. 44</div><strong>Inamovilidad laboral</strong> durante sus 2 años de funciones + 3 meses después. Pueden ser reelectos o revocados por sus compañeros.</div>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><div class="acc-dot t9"></div>Comité de Seguridad y Salud Laboral (Art. 46–49)</div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="law-box"><div class="law-art">ART. 46</div>Órgano <strong>paritario</strong>: igual número de delegados de prevención Y representantes del patrono. Vigila periódicamente las políticas de bienestar.</div>
+          <div class="law-box"><div class="law-art">ART. 47</div>Función principal: <strong>diseñar, aprobar y evaluar el Programa de Seguridad</strong>, proponer métodos para controlar condiciones peligrosas.</div>
+          <div class="law-box"><div class="law-art">ART. 48</div>Facultad para aprobar el Programa de Seguridad, supervisar servicios de salud internos y vigilar prevención de accidentes y enfermedades.</div>
+          <div class="law-box"><div class="law-art">ART. 49</div>La constitución del Comité es responsabilidad compartida: trabajadores, delegados, empleador, INPSASEL e Inspectoría del Trabajo.</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: INFRACCIONES -->
+  <div class="tab-content" id="t9-infracciones">
+    <div class="cards-grid">
+      <div class="card t9" style="border-color:rgba(52,211,153,.2);">
+        <div class="card-icon" style="background:rgba(52,211,153,.12);">🟢</div>
+        <h3>Infracciones Leves – Art. 118</h3>
+        <p>Multas de hasta <strong>25 U.T.</strong> por trabajador expuesto. Causas: ignorar solicitudes de mejora, descuidar saneamiento básico, no registrar proyectos de nuevos puestos.</p>
+        <div class="tag-row"><span class="tag" style="background:rgba(52,211,153,.12);color:var(--green);">≤ 25 UT</span></div>
+      </div>
+      <div class="card t9" style="border-color:rgba(251,191,36,.2);">
+        <div class="card-icon" style="background:rgba(251,191,36,.12);">🟡</div>
+        <h3>Infracciones Graves – Art. 119</h3>
+        <p>Multas de <strong>26 a 75 U.T.</strong> por trabajador. Causas: no actualizar sistema de información, omitir informes preventivos al INPSASEL, no evaluar instalaciones nuevas.</p>
+        <div class="tag-row"><span class="tag gold">26–75 UT</span></div>
+      </div>
+      <div class="card t9" style="border-color:rgba(248,113,113,.2);">
+        <div class="card-icon" style="background:rgba(248,113,113,.12);">🔴</div>
+        <h3>Infracciones Muy Graves – Art. 120</h3>
+        <p>Multas de <strong>76 a 100 U.T.</strong> por trabajador. Causas: no formalizar el Servicio de Seguridad y Salud, incumplir normas sobre vacaciones, descansos y jornada laboral.</p>
+        <div class="tag-row"><span class="tag" style="background:rgba(248,113,113,.12);color:var(--red);">76–100 UT</span></div>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:2rem;">
+      <span class="tip-icon">⚠️</span>
+      <span>Art. 166: El incumplimiento patronal también puede acarrear <strong>responsabilidades penales y civiles</strong>, además de las administrativas.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────── NORMAS INTERNACIONALES ────────────── -->
+<section class="section reveal" id="normas">
+  <div class="section-header">
+    <div class="section-label t9">NORMAS</div>
+    <h2 class="section-title">Marco Normativo</h2>
+    <p class="section-desc">Convenios OIT ratificados por Venezuela y normas COVENIN aplicables al consultorio.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card t9">
+      <div class="card-icon t9">🌐</div>
+      <h3>Convenios OIT – Venezuela</h3>
+      <p>Venezuela ha ratificado <strong>52 convenios</strong>, incluyendo 19 específicos en S&S laboral. Los convenios OIT tienen prevalencia sobre leyes nacionales cuando son más favorables al trabajador.</p>
+      <div class="tag-row"><span class="tag t9">Art. 6 LOPCYMAT</span></div>
+    </div>
+    <div class="card t9">
+      <div class="card-icon t9">📜</div>
+      <h3>Convenios Destacados</h3>
+      <p><strong>19:</strong> Igualdad de trato · <strong>81:</strong> Inspección laboral · <strong>120:</strong> Higiene local · <strong>121:</strong> Prestaciones por accidente · <strong>130:</strong> Asistencia médica · <strong>139:</strong> Cáncer profesional · <strong>155:</strong> S&S trabajo · <strong>161:</strong> Servicios de salud laboral</p>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;margin:2.5rem 0 1.25rem;font-size:1.3rem;">Normas COVENIN para Odontología</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Norma</th><th>Año</th><th>Contenido</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--t9);font-weight:600;">COVENIN 2237</td><td>1989</td><td>Ropa de trabajo adecuada según tipo de actividad</td></tr>
+        <tr><td style="color:var(--t9);font-weight:600;">COVENIN 2249</td><td>1993</td><td>Iluminación en lugares de trabajo (luminarias)</td></tr>
+        <tr><td style="color:var(--t9);font-weight:600;">COVENIN 1565</td><td>1995</td><td>Ruido ocupacional</td></tr>
+        <tr><td style="color:var(--t9);font-weight:600;">COVENIN 200</td><td>2000</td><td>Instalaciones eléctricas de baja tensión</td></tr>
+        <tr><td style="color:var(--t9);font-weight:600;">COVENIN 2250</td><td>2000</td><td>Ventilación de los lugares de trabajo</td></tr>
+        <tr><td style="color:var(--t9);font-weight:600;">COVENIN 4004</td><td>2000</td><td>Sistemas de gestión de seguridad e higiene ocupacional</td></tr>
+        <tr><td style="color:var(--t9);font-weight:600;">COVENIN 2273</td><td>1991</td><td>Principios ergonómicos para diseño de sistemas de trabajo</td></tr>
+        <tr><td style="color:var(--t9);font-weight:600;">COVENIN 3027</td><td>1998</td><td>Mercurio en el ambiente laboral</td></tr>
+        <tr><td style="color:var(--t8);font-weight:600;">NT 01-2008</td><td>2008</td><td>Elaboración, implementación y evaluación de programas de S&S</td></tr>
+        <tr><td style="color:var(--t8);font-weight:600;">NT 02-2008</td><td>2008</td><td>Declaración de enfermedades ocupacionales</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ────────────── QUIZ ────────────── -->
+<section id="quiz-section" class="reveal">
+  <div class="quiz-wrap">
+    <div class="quiz-header">
+      <div class="section-label t8" style="text-align:center;">AUTOEVALUACIÓN</div>
+      <h2 class="section-title" style="text-align:center;font-family:'Playfair Display',serif;">Quiz Interactivo</h2>
+      <p style="text-align:center;color:var(--muted);font-size:.9rem;">Temas 8 y 9 – 20 preguntas de opción múltiple</p>
+    </div>
+    <div class="quiz-progress"><div class="quiz-bar" id="qbar" style="width:0%"></div></div>
+    <div id="quiz-container"></div>
+  </div>
+</section>
+
+<!-- ────────────── FOOTER ────────────── -->
+<footer>
+  <p>🦷 Guía Didáctica Temas 8 & 9 · Elaborada con ❤️ para <span>Joe</span></p>
+  <p style="margin-top:.4rem;">Prof. <span>Jorge Ñañez</span> · Salud Ocupacional · Primer Año Odontología</p>
+</footer>
+
+</div>
+
+<!-- ────────────── TUTOR ────────────── -->
+<button id="tutor-btn" onclick="toggleTutor()" title="Habla con el Prof. Ñañez">🧑‍⚕️</button>
+<div id="tutor-panel">
+  <div class="tutor-header">
+    <div class="tutor-avatar">👨‍⚕️</div>
+    <div>
+      <div class="tutor-name">Prof. Jorge Ñañez</div>
+      <div class="tutor-status">● Especialista en Salud Ocupacional</div>
+    </div>
+    <button class="tutor-close" onclick="toggleTutor()">✕</button>
+  </div>
+  <div class="tutor-msgs" id="tutor-msgs"></div>
+  <div class="tutor-input-row">
+    <input class="tutor-input" id="tutor-input" placeholder="Pregúntale al Prof. Ñañez…" onkeydown="if(event.key==='Enter')sendToTutor()">
+    <button class="tutor-send" onclick="sendToTutor()">➤</button>
+  </div>
+</div>
+
+<script>
+// ─── CANVAS BACKGROUND ───
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles=[], lines=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+
+for(let i=0;i<90;i++) particles.push({
+  x:Math.random()*9999,y:Math.random()*9999,
+  vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
+  r:Math.random()*1.5+.3,
+  hue:Math.random()<.5?300:200
+});
+function drawBG(){
+  ctx.clearRect(0,0,W,H);
+  // grid
+  ctx.strokeStyle='rgba(255,255,255,0.025)';ctx.lineWidth=1;
+  for(let x=0;x<W;x+=60){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=60){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  // particles
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`hsla(${p.hue},80%,70%,0.5)`;ctx.fill();
+  });
+  // connections
+  for(let i=0;i<particles.length;i++)
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        ctx.strokeStyle=`rgba(232,121,249,${(1-d/120)*.12})`;
+        ctx.lineWidth=.5;ctx.beginPath();
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke();
+      }
+    }
+  requestAnimationFrame(drawBG);
+}
+drawBG();
+
+// ─── SCROLL REVEAL ───
+const reveals=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.08});
+reveals.forEach(r=>io.observe(r));
+
+// ─── NAV SCROLL ───
+function scrollTo(id){document.querySelector(id)?.scrollIntoView({behavior:'smooth'});}
+
+// ─── ACCORDION ───
+function toggleAcc(header){
+  const item=header.parentElement;
+  item.classList.toggle('open');
+}
+
+// ─── TABS ───
+function setTab(tema,id,btn){
+  document.querySelectorAll(`[id^="${tema}-"]`).forEach(t=>t.classList.remove('active'));
+  document.getElementById(`${tema}-${id}`).classList.add('active');
+  btn.closest('.tab-row').querySelectorAll('.tab-btn').forEach(b=>{
+    b.classList.remove('active','t8','t9');
+  });
+  btn.classList.add('active', tema==='t8'?'t8':'t9');
+}
+
+// ─── QUIZ DATA ───
+const questions=[
+  {q:"Según la OMS, la salud se define como:",opts:["La ausencia de enfermedad","Estado de completo bienestar físico, mental y social","Solo bienestar físico","Ausencia de accidentes laborales"],a:1,exp:"La OMS define salud como estado de completo bienestar físico, mental y social, NO solo la ausencia de enfermedad. Esta distinción es fundamental."},
+  {q:"¿Cuál es el eje central del concepto de Seguridad y Salud según la OIT?",opts:["La legislación vigente","El salario del trabajador","Las condiciones y medio ambiente de trabajo","Los seguros médicos"],a:2,exp:"La OIT establece que el eje central son las CONDICIONES Y MEDIO AMBIENTE DE TRABAJO. Los cambios en el entorno repercuten en el trabajador."},
+  {q:"El momento reproductivo del trabajador se relaciona con:",opts:["Las condiciones de trabajo","Las condiciones de vida","La jornada laboral","Los accidentes de trabajo"],a:1,exp:"Los dos momentos son: productivo (condiciones de trabajo) y reproductivo (condiciones de vida). Ambos determinan la salud del trabajador."},
+  {q:"¿Cuál es el área mínima de un consultorio odontológico individual según ANVIS?",opts:["6 m²","7.5 m²","9 m²","12 m²"],a:2,exp:"La normativa ANVIS establece un mínimo de 9 m² para consultorio individual. Para clínica operativa: 2.4m alto × 2m ancho × 4m largo."},
+  {q:"Para la cavidad oral, la intensidad de iluminación requerida es:",opts:["300-500 lux","1,000-2,000 lux","5,000-10,000 lux","500-1,000 lux"],a:2,exp:"Según COVENIN 2249-93, la cavidad oral requiere 5,000-10,000 lux con luminancia general Y localizada. El consultorio general: 300-500 lux."},
+  {q:"Los tonos fríos de iluminación se recomiendan para:",opts:["Salas de espera","Zonas de acceso","Áreas técnicas","Pasillos"],a:2,exp:"Los tonos fríos son para ÁREAS TÉCNICAS. Cálidos: acceso y espera. Neutros: cualquier otro sitio. Esto favorece la concentración clínica."},
+  {q:"¿Qué tipo de pintura se recomienda para las paredes del consultorio odontológico?",opts:["Látex mate","Epóxica o poliuretano","Vinílica","Acrílica lavable"],a:1,exp:"Las paredes deben ser lisas, resistentes al lavado y uso de desinfectantes. Se recomienda pintura EPÓXICA O POLIURETANO por su durabilidad y resistencia química."},
+  {q:"Las técnicas de prevención analíticas incluyen:",opts:["Vacunación del personal","Diseño ergonómico del mobiliario","Estudio y muestreo del ambiente, medición en el individuo","Señalización del consultorio"],a:2,exp:"Las técnicas analíticas implican ESTUDIO Y MUESTREO DEL AMBIENTE y medición en el individuo (ej. medición de mercurio). Son de diagnóstico/detección."},
+  {q:"En el área radiológica, ¿qué distancia mínima debe mantener el personal?",opts:["1 metro","1.5 metros","2 metros","3 metros"],a:2,exp:"El personal debe mantener una distancia mínima de 2 METROS en el área radiológica, además de usar delantal de plomo y garantizar blindaje estructural."},
+  {q:"El tiempo mínimo de autonomía de la iluminación de emergencia en pasillos de escape es:",opts:["30 minutos","60 minutos","90 minutos","120 minutos"],a:2,exp:"Los pasillos de escape deben tener iluminación de emergencia fija con un tiempo mínimo de 90 MINUTOS y no menor de 10 lux. También deben disponer de lámparas portátiles."},
+  {q:"¿Cuál artículo de la Constitución venezolana establece la salud como derecho fundamental?",opts:["Art. 23","Art. 83","Art. 86","Art. 87"],a:1,exp:"El ARTÍCULO 83 establece la salud como derecho fundamental y obligación del Estado. Art.86=seguridad social; Art.87=condiciones laborales; Art.23=tratados DDHH."},
+  {q:"La Pirámide de Kelsen en Venezuela ordena jerárquicamente. ¿Qué ocupa el nivel más alto?",opts:["Leyes Orgánicas","Reglamentos","Constitución Nacional","Normas COVENIN"],a:2,exp:"La Pirámide de Kelsen establece: Constitución → Leyes Orgánicas → Leyes Ordinarias → Reglamentos → Convenios Internacionales → Normas. La Constitución es la LEY FUNDAMENTAL."},
+  {q:"Según el Art. 43 de la LOPCYMAT, ¿cuántos delegados de prevención corresponden a una empresa con 30 trabajadores?",opts:["1","2","3","4"],a:1,exp:"Entre 11 y 50 trabajadores: 2 DELEGADOS DE PREVENCIÓN (y 2 representantes del patrono). Para 1-10: solo 1. El comité es paritario."},
+  {q:"El Art. 69 de LOPCYMAT define el accidente de trabajo como:",opts:["Incidente sin consecuencias","Suceso que cause lesión física/funcional, temporal, permanente o muerte durante la actividad laboral","Enfermedad crónica del trabajo","Incapacidad temporal pagada"],a:1,exp:"El ACCIDENTE DE TRABAJO (Art.69) es todo suceso durante la actividad laboral que cause lesión física o funcional, temporal o permanente, o la muerte del trabajador."},
+  {q:"¿En cuánto tiempo debe el empleador notificar un accidente de trabajo al INPSASEL?",opts:["24 horas","12 horas","60 minutos","3 días hábiles"],a:2,exp:"Art. 73 LOPCYMAT: notificación al INPSASEL en 60 MINUTOS; al Comité en 12 horas; declaración formal en 24 horas. La rapidez es clave para la investigación."},
+  {q:"Las infracciones MUY GRAVES de la LOPCYMAT se sancionan con:",opts:["Hasta 25 UT","26 a 75 UT","76 a 100 UT","Más de 100 UT"],a:2,exp:"Art. 120: infracciones MUY GRAVES = 76 a 100 UT por trabajador. Leves: ≤25 UT (Art.118). Graves: 26-75 UT (Art.119). Causas muy graves: no formalizar el servicio de S&S."},
+  {q:"Los delegados de prevención gozan de inamovilidad laboral por:",opts:["1 año + 1 mes después","2 años + 3 meses después","6 meses + 1 mes después","3 años de funciones"],a:1,exp:"Art. 44 LOPCYMAT y Reglamento: inamovilidad durante sus 2 AÑOS de funciones MÁS 3 MESES después de vencer el período. No pueden ser despedidos ni trasladados sin calificación del Inspector."},
+  {q:"La normativa COVENIN 3027-1998 regula:",opts:["Ruido ocupacional","Iluminación en lugares de trabajo","Mercurio en el ambiente laboral","Ropa de trabajo"],a:2,exp:"COVENIN 3027-1998 regula el MERCURIO en el ambiente laboral. Muy relevante en odontología por el uso histórico de amalgama. COVENIN 1565-1995 regula el ruido."},
+  {q:"Según el Art. 334 de la LOT, la trabajadora embarazada:",opts:["Pierde su salario si es trasladada","Debe ser trasladada sin rebajar su salario si el trabajo puede afectar el embarazo","Debe renunciar voluntariamente","Solo puede pedir permiso no remunerado"],a:1,exp:"Art. 334 LOT: la trabajadora embarazada debe ser TRASLADADA de su puesto cuando las condiciones puedan afectar el embarazo, SIN REBAJAR salario ni desmejorar sus condiciones."},
+  {q:"El Comité de Seguridad y Salud Laboral es un órgano:",opts:["Solo de trabajadores","Solo de empleadores","Paritario (igual número delegados y representantes del patrono)","Presidido siempre por el INPSASEL"],a:2,exp:"Art. 46 LOPCYMAT: el Comité es un órgano PARITARIO — igual número de delegados de prevención y representantes del patrono. Su función: consultar y vigilar periódicamente las políticas de bienestar."}
+];
+
+let cur=0, score=0, answered=false;
+
+function renderQ(){
+  const c=document.getElementById('quiz-container');
+  if(cur>=questions.length){
+    const pct=Math.round(score/questions.length*100);
+    let emoji=pct>=80?'🏆':pct>=60?'👍':'💪';
+    let msg=pct>=80?'¡Excelente trabajo, Joe! Dominas los temas.':
+            pct>=60?'¡Buen esfuerzo! Repasa los temas que fallaste.':
+            '¡Sigue estudiando con el Prof. Ñañez!';
+    c.innerHTML=`<div class="quiz-score">
+      <div style="font-size:3rem;margin-bottom:.5rem;">${emoji}</div>
+      <div class="score-num">${score}/${questions.length}</div>
+      <div class="score-label">${pct}% · ${msg}</div>
+      <button class="btn btn-primary" onclick="restartQuiz()" style="margin-top:1rem;">Intentar de nuevo</button>
+    </div>`;
+    document.getElementById('qbar').style.width='100%';
+    return;
+  }
+  const q=questions[cur];
+  document.getElementById('qbar').style.width=`${(cur/questions.length)*100}%`;
+  c.innerHTML=`<div class="quiz-q">
+    <div class="quiz-num">PREGUNTA ${cur+1} DE ${questions.length}</div>
+    <div class="quiz-text">${q.q}</div>
+    <div class="quiz-options">${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQ(${i})">${String.fromCharCode(65+i)}) ${o}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qfb"></div>
+  </div>
+  <div class="quiz-nav">
+    <span style="font-size:.82rem;color:var(--muted)">Puntaje: ${score}/${cur}</span>
+    <button class="btn btn-secondary" id="next-btn" style="display:none;" onclick="nextQ()">Siguiente →</button>
+  </div>`;
+  answered=false;
+}
+
+function answerQ(i){
+  if(answered) return;
+  answered=true;
+  const q=questions[cur];
+  const opts=document.querySelectorAll('.quiz-opt');
+  opts.forEach(o=>o.disabled=true);
+  opts[q.a].classList.add('correct');
+  const fb=document.getElementById('qfb');
+  if(i===q.a){score++;fb.className='quiz-feedback show ok';fb.innerHTML='✅ '+q.exp;}
+  else{opts[i].classList.add('wrong');fb.className='quiz-feedback show nope';fb.innerHTML='❌ '+q.exp;}
+  document.getElementById('next-btn').style.display='block';
+}
+
+function nextQ(){cur++;renderQ();}
+function restartQuiz(){cur=0;score=0;renderQ();}
+renderQ();
+
+// ─── TUTOR AI ───
+let tutorOpen=false, tutorHistory=[];
+const TUTOR_SYSTEM=`Eres el Prof. Jorge Ñañez, especialista en Salud Ocupacional y docente universitario de primer año de Odontología en Venezuela. Hablas en español de Venezuela, de forma cálida, motivadora y pedagógica. Eres el tutor virtual de Joe, una estudiante de primer año muy dedicada. 
+
+Tu rol es enseñar los contenidos de Tema 8 (Salud y Seguridad en el Trabajo: concepto OMS/OIT, historia, diseño del consultorio odontológico, técnicas de prevención, iluminación, climatización, medidas ANVIS, área radiológica, escape) y Tema 9 (Marco Jurídico: Pirámide de Kelsen, Constitución venezolana, LOT 2012, LOPCYMAT, LOPCYMAT reglamento, LOSS, delegados de prevención, comité de seguridad, infracciones, normas COVENIN, convenios OIT). 
+
+Responde de forma concisa pero completa. Usa emojis ocasionalmente. Da ejemplos clínicos cuando sea útil. Motiva a Joe. Cuando hagas listas, usa guiones. Respuestas máximo 200 palabras a menos que la pregunta sea muy compleja.`;
+
+function toggleTutor(){
+  tutorOpen=!tutorOpen;
+  const panel=document.getElementById('tutor-panel');
+  panel.classList.toggle('open',tutorOpen);
+  if(tutorOpen && document.getElementById('tutor-msgs').children.length===0){
+    addMsg('bot','¡Hola Joe! 👋 Soy el Prof. Jorge Ñañez. Estoy aquí para ayudarte con los Temas 8 y 9. ¿Tienes alguna duda sobre Salud y Seguridad en el Trabajo o el Marco Jurídico? ¡Pregunta con confianza! 🦷');
+  }
+}
+
+function addMsg(role, text){
+  const msgs=document.getElementById('tutor-msgs');
+  const div=document.createElement('div');
+  div.className=`msg ${role}`;div.textContent=text;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+async function sendToTutor(){
+  const input=document.getElementById('tutor-input');
+  const text=input.value.trim();
+  if(!text)return;
+  input.value='';
+  addMsg('user',text);
+  tutorHistory.push({role:'user',content:text});
+
+  const typing=document.createElement('div');
+  typing.className='msg bot typing';typing.textContent='El Prof. Ñañez está escribiendo...';
+  document.getElementById('tutor-msgs').appendChild(typing);
+  document.getElementById('tutor-msgs').scrollTop=99999;
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:TUTOR_SYSTEM,
+        messages:tutorHistory
+      })
+    });
+    const data=await res.json();
+    typing.remove();
+    const reply=data.content?.[0]?.text||'Lo siento, no pude procesar tu pregunta.';
+    addMsg('bot',reply);
+    tutorHistory.push({role:'assistant',content:reply});
+  }catch(e){
+    typing.remove();
+    addMsg('bot','Hubo un error de conexión. Intenta de nuevo, Joe. 🔁');
+  }
+}
+</script>
+</body>
+</html>
